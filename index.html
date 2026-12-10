@@ -95,13 +95,15 @@ Step Into Your Style
 </footer>
 
 <script>
-function orderNow(){
- const size=document.getElementById("size").value;
- const number="917378157317;
- const message="Hello GLAMORA! I want to order Multicolor Embroidered Jutti. Price: ₹399. Size: "+size;
- window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
+function orderNow() {
+  const size = document.getElementById("size").value;
+  const number = "917378157317";
+  const message = "Hello GLAMORA! I want to order Multicolor Embroidered Jutti. Price: ₹399. Size: " + size;
+
+  const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+
+  window.location.href = url;
 }
-</script>
 
 </body>
 </html>
