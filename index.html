@@ -66,8 +66,10 @@ Beautiful embroidered jutti with colorful detailing.
 
 <div class="price">₹399</div>
 
-<label for="size">Select Your Size</label>
-<select id="size">
+<label for="size">Select Your Size</label><input id="customerName" placeholder="Your Name" required>
+<input id="customerPhone" placeholder="Mobile Number" required>
+<textarea id="customerAddress" placeholder="Full Delivery Address" required></textarea>
+<input id="pincode" placeholder="PIN Code" required><select id="size">
 <option value="6">Size 6</option>
 <option value="7">Size 7</option>
 <option value="8">Size 8</option>
@@ -98,7 +100,17 @@ Step Into Your Style
 function orderNow() {
   const size = document.getElementById("size").value;
   const number = "917378157317";
-  const message = "Hello GLAMORA! I want to order Multicolor Embroidered Jutti. Price: ₹399. Size: " + size;
+const name = document.getElementById("customerName").value;
+const phone = document.getElementById("customerPhone").value;
+const address = document.getElementById("customerAddress").value;
+const pincode = document.getElementById("pincode").value;
+
+if (!name || !phone || !address || !pincode) {
+  alert("Please fill all details");
+  return;
+}
+
+const message = "Hello GLAMORA! I want to order Multicolor Embroidered Jutti. Price: ₹399. Size: " + size + ". Name: " + name + ". Phone: " + phone + ". Address: " + address + ". PIN Code: " + pincode;  
 
   const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
 
