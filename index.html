@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLAMORA | Step Into Your Style</title>
+<style>
+:root{--gold:#d8b56b;--bg:#0b0b0b;--panel:#171717;--muted:#b9b1a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f2e8;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3c3323}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+header span{font-size:12px;letter-spacing:2px;color:var(--muted)}
+main{max-width:1080px;margin:auto;padding:42px 6%}
+.hero{text-align:center;margin-bottom:32px}.hero h1{font:clamp(34px,7vw,60px) Georgia,serif;color:var(--gold);margin:8px 0}
+.hero p{color:var(--muted);letter-spacing:2px}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--panel);border:1px solid #4a3b22;border-radius:18px;padding:22px}
+.product img{width:100%;border-radius:12px;display:block}
+h2{font:32px Georgia,serif;margin:0 0 10px;color:var(--gold)}
+.price{font-size:30px;font-weight:bold;margin:14px 0}.muted{color:var(--muted);line-height:1.6}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:7px 11px;border-radius:20px;font-size:12px;margin:4px}
+label{display:block;margin:13px 0 6px;color:#e8d6ad}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #62502e;background:#0e0e0e;color:white;font-size:16px}
+button,.order{display:inline-block;width:100%;margin-top:17px;padding:15px;background:var(--gold);color:#15110a;border:0;border-radius:8px;font-weight:bold;font-size:16px;text-align:center;text-decoration:none;cursor:pointer}
+.info{margin-top:24px;padding:20px;border:1px solid #3b3326;border-radius:12px;color:var(--muted);line-height:1.7}
+footer{text-align:center;padding:25px;color:#8f8778;font-size:13px}
+@media(max-width:720px){.product{grid-template-columns:1fr}header{padding:18px 5%}main{padding:30px 5%}}
+</style></head>
+<body>
+<header><div class="logo">GLAMORA</div><span>STEP INTO YOUR STYLE</span></header>
+<main>
+<section class="hero"><p>ETHNIC STYLE • EVERYDAY ELEGANCE</p><h1>Grace in Every Step</h1><p>Discover a little sparkle for every occasion.</p></section>
+<section class="product">
+<div><img src="assets/product-jutti.svg" alt="Illustrative embroidered jutti"></div>
+<div>
+<span class="tag">BESTSELLER</span><span class="tag">COD AVAILABLE</span>
+<h2>Multicolor Embroidered Jutti</h2>
+<p class="muted">A festive-inspired embroidered style with colorful detailing. The picture is an illustration, not an actual product photograph.</p>
+<div class="price">₹399</div>
+<p class="muted">Available sizes: 6, 7, 8, 9, 10</p>
+<form id="orderForm">
+<label for="customer">Your name</label><input id="customer" required placeholder="Enter your name">
+<label for="phone">Mobile number</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+<label for="size">Choose size</label><select id="size"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+<label for="address">Delivery address</label><input id="address" required placeholder="House, area, city, PIN code">
+<button type="submit">ORDER ON WHATSAPP</button>
+</form>
+</div></section>
+<section class="info"><b style="color:#d8b56b">DELIVERY & PAYMENT</b><br>
+• Cash on Delivery (COD) only.<br>
+• Delivery charge: ₹40 on orders below ₹499.<br>
+• Free delivery on orders of ₹499 or more.<br>
+• Order request will open WhatsApp. Your order is confirmed only after the seller replies.
+</section>
+</main>
+<footer>© GLAMORA • STEP INTO YOUR STYLE</footer>
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('customer').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const size=document.getElementById('size').value;
+ const address=document.getElementById('address').value.trim();
+ const msg=`Hello GLAMORA, I want to place an order.%0AProduct: Multicolor Embroidered Jutti%0APrice: ₹399%0ASize: ${size}%0AName: ${encodeURIComponent(name)}%0AMobile: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0APayment: COD`;
+ window.open('https://wa.me/917378157317?text='+msg,'_blank');
+});
+</script>
+</body></html>
