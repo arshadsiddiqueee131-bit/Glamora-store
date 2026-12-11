@@ -99,6 +99,7 @@ GLAMORA © 2026<br>
 Step Into Your Style
 </footer>
 
+}
 <script>
 function orderNow() {
   const size = document.getElementById("size").value;
@@ -117,7 +118,13 @@ const message = "Hello GLAMORA! I want to order Multicolor Embroidered Jutti. Pr
 
   const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
 
+  window.location.href = 
+   url;}function orderNowSunela() {
+  const number = "917378157317";
+  const message = "Hello GLAMORA! I want to order Sunela Gemstone. Price: ₹4000.";
+  const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
   window.location.href = url;
+}
 }</script>
 <div class="product">
   <img src="sunela.jpg" alt="Sunela Gemstone">
