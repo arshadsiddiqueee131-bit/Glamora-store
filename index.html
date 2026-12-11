@@ -109,36 +109,33 @@ Cash on Delivery (COD)
 </main>
 
 <footer>
-GLAMORA © 2026<br>
-Step Into Your Style
-</footer>
-
-}</script>
+<script>
 function orderNow() {
   const size = document.getElementById("size").value;
   const number = "917378157317";
-const name = document.getElementById("customerName").value;
-const phone = document.getElementById("customerPhone").value;
-const address = document.getElementById("customerAddress").value;
-const pincode = document.getElementById("pincode").value;
+  const name = document.getElementById("customerName").value;
+  const phone = document.getElementById("customerPhone").value;
+  const address = document.getElementById("customerAddress").value;
+  const pincode = document.getElementById("pincode").value;
 
-if (!name || !phone || !address || !pincode) {
-  alert("Please fill all details");
-  return;
-}
+  if (!name || !phone || !address || !pincode) {
+    alert("Please fill all details");
+    return;
+  }
 
-const message = "Hello GLAMORA! I want to order Multicolor Embroidered Jutti. Price: ₹399. Size: " + size + ". Name: " + name + ". Phone: " + phone + ". Address: " + address + ". PIN Code: " + pincode;  
+  const message = "Hello GLAMORA! I want to order Multicolor Embroidered Jutti. Price: Rs 399. Size: " + size + ". Name: " + name + ". Phone: " + phone + ". Address: " + address + ". PIN Code: " + pincode;
 
-  const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-
-  window.location.href = 
-   url;}function orderNowSunela() {
-  const number = "917378157317";
-  const message = "Hello GLAMORA! I want to order Sunela Gemstone. Price: ₹4000.";
   const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
   window.location.href = url;
 }
-}</script>
+
+function orderNowSunela() {
+  const number = "917378157317";
+  const message = "Hello GLAMORA! I want to order Sunela Gemstone. Price: Rs 4000.";
+  const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+  window.location.href = url;
+}
+</script>
 <div class="product">
   <img src="Sunela.jpg" alt="Sunela Gemstone">
 
